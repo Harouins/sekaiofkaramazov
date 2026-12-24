@@ -795,6 +795,11 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
  .dialogue-reading-toolbar-note{flex-basis:100%;margin:2px 0 0}
 }
 
+/* v1.4.0: per-dialogue share links. */
+.dialogue-share-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:9px 13px;border:1px solid #aebfc7;border-radius:7px;background:#fff;color:#294f63;font-size:calc(13px * var(--reader-scale, 1));font-weight:800;cursor:pointer;transition:background .15s,border-color .15s}
+.dialogue-share-button:hover{background:#f1f5f6;border-color:#7893a0}
+.dialogue-share-status{color:#3d6851;font-size:calc(12px * var(--reader-scale, 1));font-weight:700}
+@media(max-width:780px){.dialogue-share-button{width:100%;min-height:42px}.dialogue-share-status{width:100%;min-height:0}}
 /* v1.3.1: dialogue page becomes a clear reading entrance. */
 .dialogue-library{padding:16px 18px;margin-bottom:14px}
 .dialogue-library-head{align-items:center;margin-bottom:12px;gap:14px}
@@ -1246,6 +1251,13 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 <p>読者に関係する主な追加・変更を掲載しています。バージョン番号は、サイトの内容に関わるまとまった更新に合わせて変更しています。</p>
 <ol class="release-list">
   <li>
+   <span class="release-version">v1.4.0</span>
+   <div class="release-copy">
+    <strong>8組の対話劇に専用共有URLを追加</strong>
+    <p>各対話に固有のタイトル・紹介文・SNSプレビューを持つ共有ページを用意。共有ページからはメインアプリの該当対話へ移動できます。対話本文から専用URLをコピーする機能も追加しました。メインアプリは引き続き単一HTMLです。</p>
+   </div>
+  </li>
+  <li>
    <span class="release-version">v1.3.1</span>
    <div class="release-copy">
     <strong>対話劇ページを、本文へすぐ進める構成に整理</strong>
@@ -1305,7 +1317,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 </section>
 </div>
 </section>
-<footer>SEKAI OF KARAMAZOV v1.3.1 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
+<footer>SEKAI OF KARAMAZOV v1.4.0 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
 </main>
 </div>
 <script>
@@ -2263,7 +2275,7 @@ function renderDialogue(id){
       <h2 class="dialogue-title"></h2><p class="subtitle"></p>
       <p class="dialogue-intro"></p>
       <section class="dialogue-counterpoint" aria-label="ニーゴ側からの問い"><span class="counterpoint-label">ニーゴ側からの問い</span><p class="counterpoint-text"></p></section>
-      <div class="dialogue-quick-actions"><button type="button" class="dialogue-jump-button" data-jump-to-transcript>対話本文から読む ↓</button><span>人物の立場・参照時点・読み進め方は、必要に応じて下の項目から確認できます。</span></div>
+      <div class="dialogue-quick-actions"><button type="button" class="dialogue-jump-button" data-jump-to-transcript>対話本文から読む ↓</button><button type="button" class="dialogue-share-button" data-copy-dialogue-share>この対話の共有URLをコピー</button><span data-share-status class="dialogue-share-status" role="status" aria-live="polite"></span><span>人物の立場・参照時点・読み進め方は、必要に応じて下の項目から確認できます。</span></div>
       <details class="dialogue-context-details">
         <summary>読む前に確認する：二人の立場・参照時点・読み進め方</summary>
         <div class="dialogue-context-body">
@@ -2281,6 +2293,27 @@ function renderDialogue(id){
   const readingToolbar=$('.dialogue-reading-toolbar',root);
   const jumpButton=$('[data-jump-to-transcript]',root);
   if(jumpButton)jumpButton.addEventListener('click',()=>$('#dialogue-transcript',root)?.scrollIntoView({block:'start',behavior:'smooth'}));
+  const shareButton=$('[data-copy-dialogue-share]',root);
+  if(shareButton){
+    const shareStatus=$('[data-share-status]',root);
+    shareButton.addEventListener('click',async()=>{
+      const shareUrl='https://harouins.github.io/sekaiofkaramazov/dialogues/'+encodeURIComponent(d.id)+'/';
+      let copied=false;
+      try{
+        if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(shareUrl);copied=true;}
+      }catch(error){}
+      if(!copied){
+        const field=document.createElement('textarea');field.value=shareUrl;field.setAttribute('readonly','');
+        field.style.position='fixed';field.style.opacity='0';field.style.pointerEvents='none';
+        document.body.appendChild(field);field.select();
+        try{copied=document.execCommand('copy');}catch(error){copied=false;}
+        field.remove();
+      }
+      shareButton.textContent=copied?'コピーしました':'コピーできませんでした';
+      if(shareStatus)shareStatus.textContent=copied?'共有リンクをコピーしました。':'コピーできませんでした。ブラウザのアドレス欄から共有URLを取得してください。';
+      window.setTimeout(()=>{shareButton.textContent='この対話の共有URLをコピー';if(shareStatus)shareStatus.textContent='';},2600);
+    });
+  }
   const applyDialogueReadingMode=mode=>{
     const selected=mode==='plain'?'plain':'notes';
     root.classList.toggle('reading-mode-plain',selected==='plain');
