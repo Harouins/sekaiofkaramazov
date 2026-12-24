@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- v1.2.4: repair social preview metadata and publish the Open Graph image. -->
 <!-- v1.2.3: refine the character-arc finder layout and make search/filter labels explicit. -->
 <!-- v1.2.2: add character-arc quick index, filtering, and keyword search. -->
 <!-- v1.2.1: clarify the site scope beneath the unchanged main tagline. -->
@@ -22,14 +23,15 @@
 <meta property="og:description" content="ニーゴの4人と『カラマーゾフの兄弟』の人物たちが、罪・自由・愛・救済をめぐって語り合う。人物事典・人物変化・比較研究を通じて対話の背景を読み解き、必要に応じてドストエフスキーの他作品も参照する非公式アーカイブ。">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:image" content="./og-image.jpg">
+<link rel="canonical" href="https://harouins.github.io/sekaiofkaramazov/">
+<meta property="og:url" content="https://harouins.github.io/sekaiofkaramazov/">
+<meta property="og:image" content="https://harouins.github.io/sekaiofkaramazov/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="淡いグレーと濃紺を基調に、SEKAI OF KARAMAZOVのタイトルと、二つの本のページが向き合う対話の図案を配置したタイポグラフィ。">
-<!-- og:url and rel=canonical are intentionally omitted until the public GitHub Pages URL is known. -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="./og-image.jpg">
+<meta name="twitter:image" content="https://harouins.github.io/sekaiofkaramazov/og-image.jpg">
 <meta name="twitter:image:alt" content="淡いグレーと濃紺を基調に、SEKAI OF KARAMAZOVのタイトルと、二つの本のページが向き合う対話の図案を配置したタイポグラフィ。">
 <meta name="twitter:title" content="SEKAI OF KARAMAZOV｜創作対話と文学読解">
 <meta name="twitter:description" content="ニーゴの4人と『カラマーゾフの兄弟』の人物たちが、罪・自由・愛・救済をめぐって語り合う。人物事典・人物変化・比較研究を通じて対話の背景を読み解き、必要に応じてドストエフスキーの他作品も参照する非公式アーカイブ。">
@@ -1173,7 +1175,8 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
           <h2>正式版の更新履歴</h2>
           <p>読者に関係する主な追加・変更を掲載しています。バージョン番号は、サイトの内容に関わるまとまった更新に合わせて変更しています。</p>
           <ol class="release-list">
-            <li><span class="release-version">v1.2.3</span><div class="release-copy"><strong>人物変化の検索エリアを整理</strong><p>検索・作品フィルターのラベルを明示し、表示人数と人物別目次を分けて配置。スマートフォンでも操作が追いやすい構成にしました。</p></div></li>
+            <li><span class="release-version">v1.2.4</span><div class="release-copy"><strong>SNSリンクプレビューの設定を修正</strong><p>公開URLをcanonicalとog:urlに設定し、OGP・Xカードの画像URLを絶対URLに統一。プレビュー画像を公開ルートに配置する構成にしました。</p></div></li>
+             <li><span class="release-version">v1.2.3</span><div class="release-copy"><strong>人物変化の検索エリアを整理</strong><p>検索・作品フィルターのラベルを明示し、表示人数と人物別目次を分けて配置。スマートフォンでも操作が追いやすい構成にしました。</p></div></li>
             <li><span class="release-version">v1.2.2</span><div class="release-copy"><strong>人物変化に人物別目次と検索・絞り込みを追加</strong><p>人物名からのジャンプに加え、イベント名・章・年・出来事のキーワードで人物の変化を探せるようにしました。</p></div></li>
             <li><span class="release-version">v1.2.1</span><div class="release-copy"><strong>サイトの紹介文を整理</strong><p>メインキャッチコピーはそのままに、人物事典・人物変化・比較研究の役割と、ドストエフスキーの他作品を必要に応じて参照する方針を補足しました。</p></div></li>
             <li><span class="release-version">v1.2.0</span><div class="release-copy"><strong>カテリーナ・イワーノヴナの人物変化を新設し、人物事典との導線を追加</strong><p>父への恩義、ドミートリイへの結婚の申し出、イワンの批判、スネギリョフ一家への援助、法廷での証言、エピローグでの対話を時系列で整理しました。回想・他者の見立て・本人の証言を区別し、人物事典から人物変化・関連する対話劇へ移動できるようにしました。</p></div></li>
@@ -1219,7 +1222,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
       </div>
     </section>
 
-    <footer>SEKAI OF KARAMAZOV v1.2.3 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" target="_blank" rel="noopener">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" type="button" data-view="about">このサイトについて・更新履歴</button></footer>
+    <footer>SEKAI OF KARAMAZOV v1.2.4 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" target="_blank" rel="noopener">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" type="button" data-view="about">このサイトについて・更新履歴</button></footer>
   </main>
 </div>
 <script>
