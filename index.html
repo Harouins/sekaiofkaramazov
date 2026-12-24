@@ -26,14 +26,14 @@
 <meta content="ja_JP" property="og:locale"/>
 <link href="https://harouins.github.io/sekaiofkaramazov/" rel="canonical"/>
 <meta content="https://harouins.github.io/sekaiofkaramazov/" property="og:url"/>
-<meta content="https://harouins.github.io/sekaiofkaramazov/og-image.jpg" property="og:image"/>
+<meta content="https://harouins.github.io/sekaiofkaramazov/og-image-editorial.jpg" property="og:image"/>
 <meta content="image/jpeg" property="og:image:type"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
-<meta content="淡いグレーと濃紺を基調に、SEKAI OF KARAMAZOVのタイトルと、二つの本のページが向き合う対話の図案を配置したタイポグラフィ。" property="og:image:alt"/>
+<meta content="生成りの背景に「異なる時代、異なる世界。同じ人間の問い。」を大きく配置し、25時、ナイトコードで。と『カラマーゾフの兄弟』を正式名称で並べたタイポグラフィカード。" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
-<meta content="https://harouins.github.io/sekaiofkaramazov/og-image.jpg" name="twitter:image"/>
-<meta content="淡いグレーと濃紺を基調に、SEKAI OF KARAMAZOVのタイトルと、二つの本のページが向き合う対話の図案を配置したタイポグラフィ。" name="twitter:image:alt"/>
+<meta content="https://harouins.github.io/sekaiofkaramazov/og-image-editorial.jpg" name="twitter:image"/>
+<meta content="生成りの背景に「異なる時代、異なる世界。同じ人間の問い。」を大きく配置し、25時、ナイトコードで。と『カラマーゾフの兄弟』を正式名称で並べたタイポグラフィカード。" name="twitter:image:alt"/>
 <meta content="SEKAI OF KARAMAZOV｜創作対話と文学読解" name="twitter:title"/>
 <meta content="ニーゴの4人と『カラマーゾフの兄弟』の人物たちが、罪・自由・愛・救済をめぐって語り合う。人物事典・人物変化・比較研究を通じて対話の背景を読み解き、必要に応じてドストエフスキーの他作品も参照する非公式アーカイブ。" name="twitter:description"/>
 <title>SEKAI OF KARAMAZOV｜対話劇と文学読解</title>
@@ -854,6 +854,15 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 }
 @media(max-width:380px){.dialogue-route-grid{grid-template-columns:1fr 1fr}.dialogue-route-card .route-meta{font-size:11px}}
 
+
+/* v1.6.0 Brand identity: restrained editorial typography */
+.home-copy .home-brandline{font:400 clamp(23px,2.15vw,29px)/1.55 var(--serif);letter-spacing:.025em;color:var(--navy);margin:0 0 16px;max-width:720px}
+.home-copy .home-brandline span{display:block;color:var(--rust)}
+.home-copy .home-kicker{font-size:calc(15px * var(--reader-scale,1));letter-spacing:.035em}
+.about-brandline{font:400 clamp(23px,2.2vw,30px)/1.6 var(--serif);letter-spacing:.025em;color:var(--navy);margin:0 0 13px}
+.about-brandline span{display:block;color:var(--rust)}
+@media(max-width:720px){.home-copy .home-brandline{font-size:23px;margin-bottom:13px}.home-copy .home-kicker{font-size:13px;line-height:1.7}.about-brandline{font-size:23px}}
+
 </style>
 </head>
 <body>
@@ -896,8 +905,9 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 <p class="breadcrumbs">ホーム <span>／ SEKAI OF KARAMAZOV</span></p>
 <div class="home-hero dialogue-first-hero">
 <div class="home-copy">
-<div class="home-kicker">FICTIONAL DIALOGUES · LITERARY ARCHIVE</div>
+<div class="home-kicker">25時、ナイトコードで。 × 『カラマーゾフの兄弟』</div>
 <h1 class="home-title">SEKAI OF<span>KARAMAZOV</span></h1>
+<p class="home-brandline">異なる時代、異なる世界。<span>同じ人間の問い。</span></p>
 <p>ニーゴの4人と『カラマーゾフの兄弟』の人物たちが、罪・自由・愛・救済をめぐって語り合う。</p>
 <p class="home-supporting-copy">人物事典・人物変化・比較研究を通じて、対話の背景にある人物と思想を読み解く。必要に応じて、ドストエフスキーの他作品も参照します。</p>
 <div class="button-row">
@@ -1233,6 +1243,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 <p class="breadcrumbs">INFO ／ <span>このサイトについて</span></p>
 <p class="eyebrow">ABOUT THE ARCHIVE</p>
 <h1 class="page-title">このサイトについて</h1>
+<p class="about-brandline">異なる時代、異なる世界。<span>同じ人間の問い。</span></p>
 <p class="page-lead">SEKAI OF KARAMAZOVは、25時、ナイトコードで。の4人と『カラマーゾフの兄弟』の人物たちによる創作対話を中心に、人物事典・人物変化・比較研究から対話の背景にある人物と思想を読み解く非公式アーカイブです。『カラマーゾフの兄弟』を主軸に、必要に応じてドストエフスキーの他作品も参照します。</p>
 <div class="about-layout">
 <section class="about-card">
@@ -1251,6 +1262,13 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 <h2>正式版の更新履歴</h2>
 <p>読者に関係する主な追加・変更を掲載しています。バージョン番号は、サイトの内容に関わるまとまった更新に合わせて変更しています。</p>
 <ol class="release-list">
+  <li>
+   <span class="release-version">v1.6.0</span>
+   <div class="release-copy">
+    <strong>ブランドコピーとSNS共有カードを刷新</strong>
+    <p>「異なる時代、異なる世界。同じ人間の問い。」をブランドコピーとしてホームとサイト案内に配置。25時、ナイトコードで。と『カラマーゾフの兄弟』を正式名称で明示し、OGP画像をタイポグラフィ中心のデザインに変更しました。各対話の専用共有ページにも新しい共通画像を反映しています。</p>
+   </div>
+  </li>
   <li>
    <span class="release-version">v1.5.0</span>
    <div class="release-copy">
@@ -1325,7 +1343,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 </section>
 </div>
 </section>
-<footer>SEKAI OF KARAMAZOV v1.5.0 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
+<footer>SEKAI OF KARAMAZOV v1.6.0 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
 </main>
 </div>
 <script>
