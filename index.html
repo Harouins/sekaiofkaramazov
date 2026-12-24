@@ -1,4 +1,6 @@
 <!doctype html>
+<!-- v1.2.3: refine the character-arc finder layout and make search/filter labels explicit. -->
+<!-- v1.2.2: add character-arc quick index, filtering, and keyword search. -->
 <!-- v1.2.1: clarify the site scope beneath the unchanged main tagline. -->
 <!-- v1.2.0: add Katerina Ivanovna character arc and connect it to her profile and dialogue. -->
 <!-- v1.0.1: correct the novel outline to twelve books plus epilogue; clarify the official Memorial feature postponement and scope. -->
@@ -649,6 +651,35 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 .continuation-scope{margin:16px 0 22px;padding:15px 18px;background:#f8f4ec;border:1px solid #e6dcc8;border-left:4px solid #9a7a48;border-radius:6px;color:#554a38;font-size:calc((16px) * var(--reader-scale, 1));line-height:1.85}
 .continuation-scope strong{display:block;margin-bottom:4px;color:#735a32;font-size:calc((16px) * var(--reader-scale, 1))}
 @media(max-width:780px){.continuation-scope{font-size:calc((16px) * var(--reader-scale, 1));padding:14px 15px}}
+
+.arc-finder{margin:20px 0 28px;background:#f8fafb;border:1px solid var(--line);border-radius:9px}
+.arc-finder-head{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.arc-finder-kicker{margin:0 0 4px;color:var(--rust);font-size:calc(12px * var(--reader-scale, 1));font-weight:800;letter-spacing:.08em}
+.arc-finder-title{margin:0;color:var(--navy);font:700 calc(20px * var(--reader-scale, 1))/1.5 var(--sans)}
+.arc-finder-description{margin:4px 0 0;color:var(--muted);font-size:calc(14px * var(--reader-scale, 1));line-height:1.65}
+.arc-finder-head #arc-result-count{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:5px 12px;border:1px solid #d7e0e5;border-radius:999px;background:#fff;color:var(--navy);font-size:calc(13px * var(--reader-scale, 1));font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.arc-finder-controls{display:grid;grid-template-columns:minmax(240px,1fr) minmax(190px,230px) 142px;align-items:end;gap:12px;margin:18px 0 20px}
+.arc-finder-field{display:flex;min-width:0;flex-direction:column;gap:6px}
+.arc-finder-field label{color:#4b5962;font-size:calc(13px * var(--reader-scale, 1));font-weight:750;line-height:1.4}
+.arc-finder-controls input,.arc-finder-controls select{display:block;width:100%;min-width:0;height:45px;border:1px solid var(--line2);border-radius:6px;background:#fff;padding:0 12px;font:inherit;font-size:calc(15px * var(--reader-scale, 1));color:var(--ink)}
+.arc-finder-controls input::placeholder{color:#87939b;opacity:1}
+.arc-finder-controls input:focus,.arc-finder-controls select:focus{border-color:var(--navy);outline:3px solid rgba(36,72,93,.12);outline-offset:1px}
+.arc-reset-wrap{display:flex;align-items:end}
+.arc-finder-controls button{width:100%;height:45px;border:1px solid var(--line2);border-radius:6px;background:#fff;padding:0 12px;font-size:calc(14px * var(--reader-scale, 1));font-weight:700;color:var(--navy);white-space:nowrap;cursor:pointer}
+.arc-finder-controls button:hover{background:var(--navy2);border-color:#aebfc9}
+.arc-index-wrap{padding-top:15px;border-top:1px solid var(--line)}
+.arc-index-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.arc-index-head strong{color:#43535d;font-size:calc(14px * var(--reader-scale, 1))}
+.arc-index-head span{color:var(--muted);font-size:calc(12px * var(--reader-scale, 1))}
+.arc-quick-index{display:flex;flex-wrap:wrap;gap:7px}
+.arc-quick-index a{display:inline-flex;align-items:center;min-height:34px;padding:5px 11px;border:1px solid #d7e0e5;border-radius:5px;background:#fff;color:#31566b;text-decoration:none;font-size:calc(14px * var(--reader-scale, 1));font-weight:700;line-height:1.4;transition:background .12s,border-color .12s}
+.arc-quick-index a:hover,.arc-quick-index a:focus{background:var(--navy2);border-color:#9eb4c0}
+.arc-quick-index a[hidden]{display:none}
+.arc-no-results{margin:14px 0 0;padding:13px 15px;border:1px solid #e7d9c9;background:#fff;border-radius:6px;color:#765b43;font-size:calc(14px * var(--reader-scale, 1));line-height:1.6}
+@media(max-width:760px){.arc-finder-controls{grid-template-columns:minmax(0,1fr) minmax(132px,.72fr);gap:10px}.arc-search-field{grid-column:1/-1}.arc-reset-wrap{min-width:0}.arc-index-head{align-items:flex-start;flex-direction:column;gap:2px}}
+@media(max-width:480px){.arc-finder{margin-top:16px}.arc-finder-head{align-items:flex-start;gap:10px}.arc-finder-title{font-size:calc(18px * var(--reader-scale, 1))}.arc-finder-description{font-size:calc(13px * var(--reader-scale, 1))}.arc-finder-head #arc-result-count{min-height:30px;padding:4px 9px;font-size:calc(11px * var(--reader-scale, 1))}.arc-finder-controls{grid-template-columns:minmax(0,1fr) 124px;gap:9px}.arc-finder-controls input,.arc-finder-controls select,.arc-finder-controls button{height:43px}.arc-finder-controls button{padding:0 7px;font-size:calc(12px * var(--reader-scale, 1))}.arc-quick-index{gap:6px}.arc-quick-index a{min-height:32px;padding:5px 9px;font-size:calc(13px * var(--reader-scale, 1))}}
+.arc-card[hidden]{display:none!important}
+
 .arc-method{margin:22px 0 34px;background:#f1f5f7;border-left:4px solid var(--navy)}
 .arc-method h2{font:700 calc((21px) * var(--reader-scale, 1)) var(--serif);margin:0 0 10px}
 .arc-method p{margin:8px 0;font-size:calc((17px) * var(--reader-scale, 1));line-height:1.85}
@@ -826,6 +857,32 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
       <p class="eyebrow">CHARACTER ARCS</p>
       <h1 class="page-title">人物の変化</h1>
       <p class="page-lead">中心に置くのはニーゴ4人の歩みです。公式イベントの節目と、その出来事から読み取れる変化を分けて整理しています。カラマーゾフ側の人物は、文学的な比較のための補助線として後半に掲載しています。</p>
+      <section class="arc-finder panel panel-pad" aria-label="人物変化を探す">
+        <div class="arc-finder-head">
+          <div>
+            <p class="arc-finder-kicker">人物の変化を探す</p>
+            <h2 class="arc-finder-title">見たい人物・出来事から探す</h2>
+            <p class="arc-finder-description">人物名だけでなく、イベント名・章・年・キーワードからも探せます。</p>
+          </div>
+          <span id="arc-result-count" aria-live="polite">10人を表示</span>
+        </div>
+        <div class="arc-finder-controls">
+          <div class="arc-finder-field arc-search-field">
+            <label for="arc-search">人物・出来事を検索</label>
+            <input id="arc-search" type="search" placeholder="例：まふゆ、法廷、第XI編、2026">
+          </div>
+          <div class="arc-finder-field">
+            <label for="arc-group-filter">作品で絞り込む</label>
+            <select id="arc-group-filter"><option value="all">両方の作品</option><option value="25時、ナイトコードで。">ニーゴ</option><option value="カラマーゾフの兄弟">カラマーゾフ</option></select>
+          </div>
+          <div class="arc-reset-wrap"><button id="arc-reset" type="button">条件をリセット</button></div>
+        </div>
+        <div class="arc-index-wrap">
+          <div class="arc-index-head"><strong>人物から選ぶ</strong><span>名前を押すと、その人物の項目へ移動します。</span></div>
+          <nav class="arc-quick-index" id="arc-quick-index" aria-label="人物別目次"></nav>
+        </div>
+        <p class="arc-no-results" id="arc-no-results" hidden>該当する人物・出来事はありません。検索語を短くするか、作品の絞り込みを解除してください。</p>
+      </section>
       <div class="arc-method panel panel-pad">
         <h2>このページの読み方</h2>
         <p><strong>出来事：</strong>公式ストーリーの公開説明・公式紹介ページで確認できる範囲、または小説の編・章に基づく要約です。プロセカの公式動画は、全台詞を逐語的に確認したという意味ではなく、動画タイトルと公開説明欄を照合した資料として示しています。</p>
@@ -1116,6 +1173,8 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
           <h2>正式版の更新履歴</h2>
           <p>読者に関係する主な追加・変更を掲載しています。バージョン番号は、サイトの内容に関わるまとまった更新に合わせて変更しています。</p>
           <ol class="release-list">
+            <li><span class="release-version">v1.2.3</span><div class="release-copy"><strong>人物変化の検索エリアを整理</strong><p>検索・作品フィルターのラベルを明示し、表示人数と人物別目次を分けて配置。スマートフォンでも操作が追いやすい構成にしました。</p></div></li>
+            <li><span class="release-version">v1.2.2</span><div class="release-copy"><strong>人物変化に人物別目次と検索・絞り込みを追加</strong><p>人物名からのジャンプに加え、イベント名・章・年・出来事のキーワードで人物の変化を探せるようにしました。</p></div></li>
             <li><span class="release-version">v1.2.1</span><div class="release-copy"><strong>サイトの紹介文を整理</strong><p>メインキャッチコピーはそのままに、人物事典・人物変化・比較研究の役割と、ドストエフスキーの他作品を必要に応じて参照する方針を補足しました。</p></div></li>
             <li><span class="release-version">v1.2.0</span><div class="release-copy"><strong>カテリーナ・イワーノヴナの人物変化を新設し、人物事典との導線を追加</strong><p>父への恩義、ドミートリイへの結婚の申し出、イワンの批判、スネギリョフ一家への援助、法廷での証言、エピローグでの対話を時系列で整理しました。回想・他者の見立て・本人の証言を区別し、人物事典から人物変化・関連する対話劇へ移動できるようにしました。</p></div></li>
             <li><span class="release-version">v1.1.0</span><div class="release-copy"><strong>イワン×瑞希に補章「逃げていい、と言ったあとで」を追加</strong><p>「逃げていい」という言葉を渡した後、相手に返答や感謝を求めずに関係を開いておくこと、話し手の影響と受け手自身の選択を同時に考えることを描く補章を追加しました。</p></div></li>
@@ -1160,7 +1219,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
       </div>
     </section>
 
-    <footer>SEKAI OF KARAMAZOV v1.2.1 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" target="_blank" rel="noopener">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" type="button" data-view="about">このサイトについて・更新履歴</button></footer>
+    <footer>SEKAI OF KARAMAZOV v1.2.3 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" target="_blank" rel="noopener">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" type="button" data-view="about">このサイトについて・更新履歴</button></footer>
   </main>
 </div>
 <script>
@@ -1370,7 +1429,26 @@ function renderCharacterArcs(focusId=''){
       root.appendChild(card);
     });
   });
+  setupArcFinder();
   if(focusId){const target=document.getElementById('arc-'+focusId);if(target)target.scrollIntoView({block:'start',behavior:'auto'});}
+}
+
+function setupArcFinder(){
+  const search=document.getElementById('arc-search'),group=document.getElementById('arc-group-filter'),reset=document.getElementById('arc-reset'),index=document.getElementById('arc-quick-index'),count=document.getElementById('arc-result-count'),empty=document.getElementById('arc-no-results');
+  if(!search||!group||!index||search.dataset.ready==='1')return;
+  search.dataset.ready='1';
+  const cards=[...document.querySelectorAll('#arc-nightcord .arc-card,#arc-karamazov .arc-card')];
+  index.innerHTML='';
+  cards.forEach(card=>{const title=card.querySelector('.arc-card-head h3')?.textContent||'';const a=document.createElement('a');a.href='#'+card.id;a.textContent=title;a.dataset.arcJump=card.id;index.appendChild(a);});
+  const apply=()=>{
+    const q=search.value.trim().toLocaleLowerCase();const g=group.value;let visible=0;
+    cards.forEach(card=>{const groupText=card.querySelector('.arc-group-label')?.textContent||'';const matchGroup=g==='all'||groupText===g;const matchText=!q||card.textContent.toLocaleLowerCase().includes(q);const show=matchGroup&&matchText;card.hidden=!show;if(show)visible++;});
+    count.textContent=visible+'人を表示';empty.hidden=visible!==0;
+    index.querySelectorAll('a').forEach(a=>{const card=document.getElementById(a.dataset.arcJump);a.hidden=!card||card.hidden;});
+  };
+  search.addEventListener('input',apply);group.addEventListener('change',apply);reset.addEventListener('click',()=>{search.value='';group.value='all';apply();search.focus();});
+  index.addEventListener('click',event=>{const a=event.target.closest('a[data-arc-jump]');if(!a)return;const target=document.getElementById(a.dataset.arcJump);if(target&&!target.hidden){event.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});target.classList.add('arc-focus-pulse');setTimeout(()=>target.classList.remove('arc-focus-pulse'),1100);}});
+  apply();
 }
 
 function openView(name){
