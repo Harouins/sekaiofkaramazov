@@ -863,6 +863,28 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 .about-brandline span{display:block;color:var(--rust)}
 @media(max-width:720px){.home-copy .home-brandline{font-size:23px;margin-bottom:13px}.home-copy .home-kicker{font-size:13px;line-height:1.7}.about-brandline{font-size:23px}}
 
+
+/* v1.6.1 Brand hierarchy: the motto leads, the original premise supports it. */
+.dialogue-first-hero .home-copy .home-brandline{
+  font-size:calc(clamp(27px,2.55vw,34px) * var(--reader-scale,1));
+  line-height:1.48; letter-spacing:.035em; margin:0 0 18px; max-width:690px;
+}
+.dialogue-first-hero .home-copy .home-core-description{
+  font-size:calc(17px * var(--reader-scale,1)); line-height:1.82;
+  color:#485762; max-width:650px; margin:0;
+}
+.dialogue-first-hero .home-copy .home-supporting-copy{
+  font-size:calc(14px * var(--reader-scale,1)); line-height:1.8;
+  margin-top:8px; max-width:630px;
+}
+.about-brandline{font-size:clamp(25px,2.35vw,32px);line-height:1.52;margin-bottom:16px}
+@media(max-width:720px){
+  .dialogue-first-hero .home-copy .home-brandline{font-size:24px;line-height:1.55;margin-bottom:14px}
+  .dialogue-first-hero .home-copy .home-core-description{font-size:16px;line-height:1.8}
+  .dialogue-first-hero .home-copy .home-supporting-copy{font-size:13px;line-height:1.75}
+  .about-brandline{font-size:24px;line-height:1.55}
+}
+
 </style>
 </head>
 <body>
@@ -908,7 +930,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 <div class="home-kicker">25時、ナイトコードで。 × 『カラマーゾフの兄弟』</div>
 <h1 class="home-title">SEKAI OF<span>KARAMAZOV</span></h1>
 <p class="home-brandline">異なる時代、異なる世界。<span>同じ人間の問い。</span></p>
-<p>ニーゴの4人と『カラマーゾフの兄弟』の人物たちが、罪・自由・愛・救済をめぐって語り合う。</p>
+<p class="home-core-description">ニーゴの4人と『カラマーゾフの兄弟』の人物たちが、罪・自由・愛・救済をめぐって語り合う。</p>
 <p class="home-supporting-copy">人物事典・人物変化・比較研究を通じて、対話の背景にある人物と思想を読み解く。必要に応じて、ドストエフスキーの他作品も参照します。</p>
 <div class="button-row">
 <button class="btn primary" data-go="dialogue">対話劇を読む →</button>
@@ -1263,6 +1285,13 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 <p>読者に関係する主な追加・変更を掲載しています。バージョン番号は、サイトの内容に関わるまとまった更新に合わせて変更しています。</p>
 <ol class="release-list">
   <li>
+   <span class="release-version">v1.6.1</span>
+   <div class="release-copy">
+    <strong>ブランドコピーとサイト説明の階層を整理</strong>
+    <p>「異なる時代、異なる世界。同じ人間の問い。」をホームの主役として明確化。従来の対話紹介文と収録内容の説明は残し、文字の大きさと余白で役割を分けました。サイト案内ページも同じ階層に整えています。</p>
+   </div>
+  </li>
+  <li>
    <span class="release-version">v1.6.0</span>
    <div class="release-copy">
     <strong>ブランドコピーとSNS共有カードを刷新</strong>
@@ -1343,7 +1372,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 </section>
 </div>
 </section>
-<footer>SEKAI OF KARAMAZOV v1.6.0 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
+<footer>SEKAI OF KARAMAZOV v1.6.1 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
 </main>
 </div>
 <script>
