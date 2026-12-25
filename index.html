@@ -885,9 +885,14 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
   .about-brandline{font-size:24px;line-height:1.55}
 }
 
+
+/* v1.7.0 accessibility: keyboard skip link. Existing CSS layers remain in cascade order. */
+.skip-link{position:fixed;left:12px;top:-72px;z-index:1000;padding:10px 14px;border-radius:5px;background:#24485d;color:#fff;text-decoration:none;font-size:16px;font-weight:750;box-shadow:0 3px 12px rgba(20,35,45,.18)}
+.skip-link:focus{top:12px}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へ移動</a>
 <header class="topbar">
 <a aria-label="ホームへ" class="brand" href="#home">
 <span class="brandmark">∴</span>
@@ -968,7 +973,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 <section class="view" data-view="people" id="view-people">
 <p class="breadcrumbs">ライブラリ ／ <span>人物事典</span></p><p class="eyebrow">CHARACTER INDEX</p><h1 class="page-title">人物事典</h1><p class="page-lead">まずニーゴの4人から読める人物事典です。人物の背景、内面の葛藤、メンバー同士の関係、読み返したい場面をまとめています。カラマーゾフ側の人物は、比較の補助線として後半に収録しています。</p>
 <div class="split-layout">
-<aside class="panel index-panel"><div class="index-head">人物を探す</div><input class="field" id="person-search" placeholder="名前・テーマで検索" type="search"/><div class="filter-row"><button class="filter-btn" data-person-filter="all">すべて</button><button class="filter-btn" data-person-filter="k">カラマーゾフ</button><button class="filter-btn active" data-person-filter="n">ニーゴの4人</button></div><div class="person-list" id="person-list"></div></aside>
+<aside class="panel index-panel"><div class="index-head">人物を探す</div><input aria-label="人物事典内を検索" class="field" id="person-search" placeholder="名前・テーマで検索" type="search"/><div aria-label="人物の作品別絞り込み" class="filter-row" role="group"><button aria-pressed="false" class="filter-btn" data-person-filter="all" type="button">すべて</button><button aria-pressed="false" class="filter-btn" data-person-filter="k" type="button">カラマーゾフ</button><button aria-pressed="true" class="filter-btn active" data-person-filter="n" type="button">ニーゴの4人</button></div><div class="person-list" id="person-list"></div></aside>
 <article aria-live="polite" class="panel detail-panel" id="person-detail"></article>
 </div>
 </section>
@@ -1285,6 +1290,13 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 <p>読者に関係する主な追加・変更を掲載しています。バージョン番号は、サイトの内容に関わるまとまった更新に合わせて変更しています。</p>
 <ol class="release-list">
   <li>
+   <span class="release-version">v1.7.0</span>
+   <div class="release-copy">
+    <strong>操作性とアクセシビリティを改善</strong>
+    <p>キーボード利用者向けの「本文へ移動」リンクを追加。人物事典の検索欄に明示的な読み上げ名を設定し、作品別フィルターとページ切替の現在位置を支援技術に伝えるよう改善しました。CSSは既存の上書き順を維持し、未検証の一括統合は行っていません。</p>
+   </div>
+  </li>
+  <li>
    <span class="release-version">v1.6.1</span>
    <div class="release-copy">
     <strong>ブランドコピーとサイト説明の階層を整理</strong>
@@ -1372,7 +1384,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 </section>
 </div>
 </section>
-<footer>SEKAI OF KARAMAZOV v1.6.1 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
+<footer>SEKAI OF KARAMAZOV v1.7.0 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
 </main>
 </div>
 <script>
@@ -1702,7 +1714,7 @@ function openView(name){
   const changed=activeView!==name;
   activeView=name;
   $$('.view').forEach(v=>v.classList.toggle('active',v.dataset.view===name));
-  $$('[data-view]').forEach(b=>{if(b.tagName==='BUTTON')b.classList.toggle('active',b.dataset.view===name)});
+  $$('[data-view]').forEach(b=>{if(b.tagName==='BUTTON'){const selected=b.dataset.view===name;b.classList.toggle('active',selected);if(selected)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});
   closeSearch();
   // Reset only the app's reading pane when moving to another section.
   // Never scroll the browser document itself.
@@ -1964,7 +1976,7 @@ function showPerson(id){
   $('#compare-this').addEventListener('click',()=>{compareA.value=p.id;updateComparison();openView('compare')});
   renderPersonReadingPath(p.id,root);
 }
-$('#person-search').addEventListener('input',renderPeople);$$('[data-person-filter]').forEach(b=>b.addEventListener('click',()=>{personFilter=b.dataset.personFilter;$$('[data-person-filter]').forEach(x=>x.classList.toggle('active',x===b));renderPeople()}));
+$$('[data-person-filter]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.personFilter===personFilter?'true':'false');b.addEventListener('click',()=>{personFilter=b.dataset.personFilter;$$('[data-person-filter]').forEach(x=>{const selected=x===b;x.classList.toggle('active',selected);x.setAttribute('aria-pressed',selected?'true':'false')});renderPeople()})});$('#person-search').addEventListener('input',renderPeople);
 
 // Comparison page: authored research first, short editorial notes second, no fabricated fallback.
 const compareA=$('#compare-a'),compareB=$('#compare-b');
@@ -2747,7 +2759,7 @@ $('#glossary-category').addEventListener('change',()=>renderGlossaryList());
 
 // Initial state
 renderPeople();showPerson('kanade');renderCharacterArcs();updateComparison();renderGlossary();renderThemeIndex();renderTheme('salvation');renderDialogueIndex();renderDialogue(DIALOGUE_SCRIPTS[0].id);renderEssay(DATA.essays[0].id);renderResearchIndex();renderResearchArticle('alyosha-kanade');renderGuide();renderHomeDialogues();renderHomeEssays();
-routeInitialized=true;if(location.hash)applyAppRouteFromHash();
+routeInitialized=true;if(location.hash)applyAppRouteFromHash();else openView('home');
 </script>
 </body>
 </html>
