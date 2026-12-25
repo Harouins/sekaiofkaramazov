@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- v1.7.2: add scene navigation and per-dialogue reading progress with resume. -->
 
 <!-- v1.2.4: repair social preview metadata and publish the Open Graph image. -->
 <!-- v1.2.3: refine the character-arc finder layout and make search/filter labels explicit. -->
@@ -855,6 +856,27 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 @media(max-width:380px){.dialogue-route-grid{grid-template-columns:1fr 1fr}.dialogue-route-card .route-meta{font-size:11px}}
 
 
+/* v1.7.2: scene navigation and resumable reading progress. */
+.dialogue-reading-tools{max-width:1000px;margin:0 auto 18px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:#fbfcfc;display:grid;grid-template-columns:minmax(180px,1fr) minmax(260px,1.15fr);gap:14px;align-items:center}
+.dialogue-progress-block{min-width:0}
+.dialogue-progress-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:7px}
+.dialogue-progress-head strong{font-size:calc(13px * var(--reader-scale, 1));color:#365364}
+.dialogue-progress-label{font-size:calc(12px * var(--reader-scale, 1));font-weight:800;color:#6d7880;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dialogue-progress-track{height:6px;background:#e1e7e9;border-radius:20px;overflow:hidden}
+.dialogue-progress-fill{height:100%;width:0;background:#537486;border-radius:20px;transition:width .18s ease}
+.dialogue-progress-caption{font-size:calc(11px * var(--reader-scale, 1));line-height:1.5;color:#7a858b;margin:6px 0 0}
+.dialogue-reader-actions{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px;align-items:center}
+.dialogue-reading-tools .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+.dialogue-scene-select{width:100%;min-width:0;min-height:39px;padding:7px 9px;border:1px solid #cbd6db;border-radius:6px;background:#fff;color:#304754;font-size:calc(13px * var(--reader-scale, 1))}
+.dialogue-reader-action{min-height:39px;padding:7px 11px;border:1px solid #b9c8cf;border-radius:6px;background:#fff;color:#2c5064;font-size:calc(12px * var(--reader-scale, 1));font-weight:800;white-space:nowrap;cursor:pointer}
+.dialogue-reader-action.primary{background:#294f63;border-color:#294f63;color:#fff}
+.dialogue-reader-action:disabled{opacity:.42;cursor:not-allowed}
+.dialogue-reader-action:hover:not(:disabled){filter:brightness(.97)}
+.dialogue-scene-heading{scroll-margin-top:22px}
+@media(max-width:780px){.dialogue-reading-tools{grid-template-columns:1fr;gap:10px;margin-bottom:13px;padding:11px}.dialogue-reader-actions{grid-template-columns:minmax(0,1fr) auto auto}.dialogue-progress-caption{font-size:calc(10px * var(--reader-scale, 1))}}
+@media(max-width:430px){.dialogue-reader-actions{grid-template-columns:1fr 1fr}.dialogue-scene-select{grid-column:1/-1}.dialogue-reader-action{width:100%}}
+@media(prefers-reduced-motion:reduce){.dialogue-progress-fill{transition:none}}
+
 /* v1.6.0 Brand identity: restrained editorial typography */
 .home-copy .home-brandline{font:400 clamp(23px,2.15vw,29px)/1.55 var(--serif);letter-spacing:.025em;color:var(--navy);margin:0 0 16px;max-width:720px}
 .home-copy .home-brandline span{display:block;color:var(--rust)}
@@ -1290,6 +1312,13 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 <p>読者に関係する主な追加・変更を掲載しています。バージョン番号は、サイトの内容に関わるまとまった更新に合わせて変更しています。</p>
 <ol class="release-list">
   <li>
+   <span class="release-version">v1.7.2</span>
+   <div class="release-copy">
+    <strong>長い対話劇に場面目次と「続きから読む」を追加</strong>
+    <p>本編・分岐・続編・改稿版の場面へ直接移動できる目次を追加。対話ごとの読書位置をこのブラウザに保存し、次回は保存位置から再開できます。本文・読解メモ・公式素材は変更していません。</p>
+   </div>
+  </li>
+  <li>
    <span class="release-version">v1.7.1</span>
    <div class="release-copy">
     <strong>対話劇の個別URLとブラウザ履歴の動作を修正</strong>
@@ -1391,7 +1420,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 </section>
 </div>
 </section>
-<footer>SEKAI OF KARAMAZOV v1.7.1 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
+<footer>SEKAI OF KARAMAZOV v1.7.2 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
 </main>
 </div>
 <script>
@@ -1727,6 +1756,7 @@ function openView(name){
   // Reset only the app's reading pane when moving to another section.
   // Never scroll the browser document itself.
   if(changed){const mainPane=$('#main');if(mainPane)mainPane.scrollTop=0;setSectionRoute(name);}
+  if(name==='dialogue')requestAnimationFrame(()=>dialogueProgressRefresh());
 }
 $$('button[data-view]').forEach(b=>b.addEventListener('click',()=>openView(b.dataset.view)));
 $('.brand').addEventListener('click',e=>{e.preventDefault();openView('home');});
@@ -2329,6 +2359,108 @@ function renderDialogueRevision(revision,root,pairId){
   section.appendChild(body);
   const target=$('#dialogue-analysis',root);if(target)root.insertBefore(section,target);else root.appendChild(section);
 }
+let dialogueProgressRefresh=()=>{};
+let dialogueProgressCleanup=null;
+function getDialogueProgressMap(){
+  try{const value=JSON.parse(store.get('sokDialogueReadingProgressV1')||'{}');return value&&typeof value==='object'&&!Array.isArray(value)?value:{};}catch(error){return {};}
+}
+function setDialogueProgress(id,value){
+  const all=getDialogueProgressMap();all[id]=value;store.set('sokDialogueReadingProgressV1',JSON.stringify(all));
+}
+function clearDialogueProgress(id){
+  const all=getDialogueProgressMap();delete all[id];store.set('sokDialogueReadingProgressV1',JSON.stringify(all));
+}
+function dialogueSceneGroup(heading){
+  if(heading.closest('.branch-response'))return '分岐';
+  const revision=heading.closest('.dialogue-revision');
+  if(revision){const title=revision.querySelector('.continuation-head h3')?.textContent?.trim();return title?'改稿版：'+title:'改稿版';}
+  const continuation=heading.closest('.dialogue-continuation');
+  if(continuation){const title=continuation.querySelector('.continuation-head h3')?.textContent?.trim();return title?'続編：'+title:'続編';}
+  return '本編';
+}
+function setupDialogueReadingTools(dialogueId,root){
+  if(dialogueProgressCleanup){dialogueProgressCleanup();dialogueProgressCleanup=null;}
+  const tools=$('[data-dialogue-reading-tools]',root);const mainPane=$('#main',document);
+  if(!tools||!mainPane)return;
+  const select=$('[data-scene-select]',tools),resume=$('[data-resume-dialogue]',tools),reset=$('[data-reset-dialogue]',tools);
+  const label=$('[data-progress-label]',tools),fill=$('[data-progress-fill]',tools),bar=$('[data-progressbar]',tools),caption=$('[data-progress-caption]',tools);
+  const getHeadings=()=>$$('.scene-heading',root);
+  function refreshSceneList(){
+    const headings=getHeadings();
+    const current=select.value;
+    select.innerHTML='<option value="">場面を選ぶ</option>';
+    headings.forEach((heading,index)=>{
+      const id='dialogue-'+dialogueId+'-scene-'+index;
+      heading.id=id;heading.tabIndex=-1;heading.classList.add('dialogue-scene-heading');heading.dataset.dialogueSceneIndex=String(index);
+      const option=document.createElement('option');option.value=String(index);option.textContent=dialogueSceneGroup(heading)+' ／ '+heading.textContent.trim();select.appendChild(option);
+    });
+    if(current!==''&&Number(current)<headings.length)select.value=current;
+    select.disabled=headings.length===0;
+  }
+  refreshSceneList();
+  const saved=getDialogueProgressMap()[dialogueId];
+  const hasSaved=saved&&Number.isFinite(saved.ratio)&&saved.ratio>.04&&saved.ratio<.985;
+  if(hasSaved){resume.hidden=false;resume.textContent='続きから読む（'+Math.round(saved.ratio*100)+'%）';}
+  else resume.hidden=true;
+  if(saved&&saved.ratio>=.985){caption.textContent='前回は最後まで読み終えています。もう一度読むときは「先頭へ」を押してください。';}
+  const originTop=()=>{const m=mainPane.getBoundingClientRect(),r=root.getBoundingClientRect();return r.top-m.top+mainPane.scrollTop;};
+  let saveTimer=null,lastProgress=null;
+  function measure(save=false){
+    const activeView=root.closest('.view');
+    if(!activeView||!activeView.classList.contains('active'))return;
+    const rootTop=originTop();
+    const maxScroll=Math.max(1,root.scrollHeight-mainPane.clientHeight);
+    const relative=Math.max(0,Math.min(maxScroll,mainPane.scrollTop-rootTop));
+    const ratio=Math.max(0,Math.min(1,relative/maxScroll));
+    const percent=Math.round(ratio*100);
+    label.textContent=percent+'%';fill.style.width=percent+'%';bar.setAttribute('aria-valuenow',String(percent));
+    const headings=getHeadings();
+    let activeIndex=0;const threshold=mainPane.getBoundingClientRect().top+135;
+    headings.forEach((heading,index)=>{if(heading.getBoundingClientRect().top<=threshold)activeIndex=index;});
+    const activeHeading=headings[activeIndex];
+    if(activeHeading){caption.textContent=(dialogueSceneGroup(activeHeading)+'：'+activeHeading.textContent.trim()).slice(0,100);select.value=String(activeIndex);}
+    else caption.textContent='読み進めると、このブラウザに位置が保存されます。';
+    if(save){
+      if(ratio<.04)return;
+      lastProgress={ratio,percent,sceneIndex:activeIndex,scene:activeHeading?.textContent?.trim()||'',updatedAt:new Date().toISOString()};
+      if(saveTimer)window.clearTimeout(saveTimer);
+      saveTimer=window.setTimeout(()=>{
+        if(lastProgress)setDialogueProgress(dialogueId,lastProgress);
+        const savedRatio=lastProgress?.ratio||0;
+        if(savedRatio>.04&&savedRatio<.985){resume.hidden=false;resume.textContent='続きから読む（'+Math.round(savedRatio*100)+'%）';}
+        else resume.hidden=true;
+      },260);
+    }
+    return {rootTop,maxScroll,ratio};
+  }
+  const onScroll=()=>measure(true);
+  mainPane.addEventListener('scroll',onScroll,{passive:true});
+  dialogueProgressRefresh=()=>measure(false);
+  select.addEventListener('change',()=>{
+    const index=Number(select.value);const target=getHeadings()[index];
+    if(target){target.scrollIntoView({behavior:'smooth',block:'start'});target.focus({preventScroll:true});}
+  });
+  resume.addEventListener('click',()=>{
+    const latest=getDialogueProgressMap()[dialogueId]||saved;if(!latest)return;
+    const {rootTop,maxScroll}=measure(false);const top=rootTop+Math.max(0,Math.min(1,latest.ratio))*maxScroll;
+    mainPane.scrollTo({top,behavior:'smooth'});
+    caption.textContent=latest.scene?'続きの場面：'+latest.scene:'保存した位置に戻りました。';
+  });
+  reset.addEventListener('click',()=>{
+    if(saveTimer)window.clearTimeout(saveTimer);saveTimer=null;lastProgress=null;
+    clearDialogueProgress(dialogueId);resume.hidden=true;mainPane.scrollTop=originTop();
+    measure(false);caption.textContent='先頭から読み直します。';
+  });
+  const refreshBranch=()=>refreshSceneList();
+  root._refreshDialogueSceneList=refreshBranch;
+  dialogueProgressCleanup=()=>{
+    mainPane.removeEventListener('scroll',onScroll);if(saveTimer)window.clearTimeout(saveTimer);
+    if(lastProgress)setDialogueProgress(dialogueId,lastProgress);
+    root._refreshDialogueSceneList=null;dialogueProgressRefresh=()=>{};
+  };
+  requestAnimationFrame(()=>measure(false));
+}
+
 function renderDialogue(id){
   if(id && id!==activeDialogue){activeDialogue=id;}
   const d=DIALOGUE_SCRIPTS.find(x=>x.id===activeDialogue);if(!d)return;setAppRoute('dialogue',d.id);
@@ -2363,6 +2495,19 @@ function renderDialogue(id){
         </div>
       </details>
     </header>
+    <section class="dialogue-reading-tools" aria-label="対話の読み進め方" data-dialogue-reading-tools>
+      <div class="dialogue-progress-block">
+        <div class="dialogue-progress-head"><strong>読んだ位置</strong><span class="dialogue-progress-label" data-progress-label>0%</span></div>
+        <div class="dialogue-progress-track" role="progressbar" aria-label="この対話の読書進捗" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-progressbar><div class="dialogue-progress-fill" data-progress-fill></div></div>
+        <p class="dialogue-progress-caption" data-progress-caption>読み進めると、このブラウザに位置が保存されます。</p>
+      </div>
+      <div class="dialogue-reader-actions">
+        <label class="visually-hidden" for="dialogue-scene-select">場面へ移動</label>
+        <select class="dialogue-scene-select" id="dialogue-scene-select" data-scene-select aria-label="場面へ移動"><option value="">場面を選ぶ</option></select>
+        <button type="button" class="dialogue-reader-action primary" data-resume-dialogue hidden>続きから読む</button>
+        <button type="button" class="dialogue-reader-action" data-reset-dialogue>対話の先頭へ</button>
+      </div>
+    </section>
     <section class="dialogue-transcript" id="dialogue-transcript" aria-label="対話本文"></section>
     <section class="dialogue-analysis" id="dialogue-analysis" aria-label="文学的な解説"></section>
     <section class="dialogue-ending"><h3>この対話に残る問い</h3><p class="ending-question"></p></section>
@@ -2436,6 +2581,7 @@ function renderDialogue(id){
           dialogueBranchSelections[d.id]=i;store.set('sokDialogueBranches',JSON.stringify(dialogueBranchSelections));
           options.querySelectorAll('button').forEach((x,j)=>{const selected=j===i;x.classList.toggle('selected',selected);x.setAttribute('aria-pressed',selected?'true':'false');});
           renderBranch(i);
+          if(root._refreshDialogueSceneList)root._refreshDialogueSceneList();
         });
         options.appendChild(button);
       });
@@ -2450,6 +2596,7 @@ function renderDialogue(id){
   renderDialogueAnalysis(d.id,root);
   renderDialogueReferences(d,root);
   renderDialogueReadingPath(d.id,root);
+  setupDialogueReadingTools(d.id,root);
 }
 // Essays: normal article index; no unlocks or artificial room prerequisites.
 function renderEssayIndex(){const root=$('#essay-index');root.innerHTML='<div class="index-head">記事一覧</div>';DATA.essays.forEach((e,i)=>{const b=document.createElement('button');b.className=activeEssay===e.id?'active':'';b.innerHTML=`<strong>${String(i+1).padStart(2,'0')}　${e.title}</strong><span>${e.subtitle}</span>`;b.addEventListener('click',()=>renderEssay(e.id));root.appendChild(b);});}
