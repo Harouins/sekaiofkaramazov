@@ -1290,6 +1290,13 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 <p>読者に関係する主な追加・変更を掲載しています。バージョン番号は、サイトの内容に関わるまとまった更新に合わせて変更しています。</p>
 <ol class="release-list">
   <li>
+   <span class="release-version">v1.7.1</span>
+   <div class="release-copy">
+    <strong>対話劇の個別URLとブラウザ履歴の動作を修正</strong>
+    <p>最初から選択されている対話を選び直した場合も個別URLを記録するよう修正。ブラウザの戻る・進む操作で、URLに対応する対話やページを正しく復元するようにしました。</p>
+   </div>
+  </li>
+  <li>
    <span class="release-version">v1.7.0</span>
    <div class="release-copy">
     <strong>操作性とアクセシビリティを改善</strong>
@@ -1384,7 +1391,7 @@ footer{border-top:1px solid var(--line);padding:21px 30px 30px;color:#6c7880;fon
 </section>
 </div>
 </section>
-<footer>SEKAI OF KARAMAZOV v1.7.0 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
+<footer>SEKAI OF KARAMAZOV v1.7.1 — 創作対話と文学読解の非公式アーカイブ ／ <a href="https://pjsekai.sega.jp/character/unite05/index.html" rel="noopener" target="_blank">プロジェクトセカイ公式キャラクター紹介</a> ／ <button class="footer-nav-link" data-view="about" type="button">このサイトについて・更新履歴</button></footer>
 </main>
 </div>
 <script>
@@ -1482,6 +1489,7 @@ function applyAppRouteFromHash(){
   }finally{applyingAppRoute=false;}
 }
 window.addEventListener('hashchange',applyAppRouteFromHash);
+window.addEventListener('popstate',applyAppRouteFromHash);
 
 const FONT_SCALE_MIN=0.90,FONT_SCALE_MAX=1.20,FONT_SCALE_STEP=0.05;
 const savedReaderScale=Number(store.get('sokFontScale'));
@@ -2184,6 +2192,8 @@ function renderDialogueIndex(){
     const counter=document.createElement('span');counter.className='route-counterpoint';counter.textContent=d.nigoCounterpoint||'';
     b.append(strong,title,meta,era,literatureEra,teaser);if(d.nigoCounterpoint)b.appendChild(counter);
     b.addEventListener('click',()=>{
+      // Always record the selected dialogue, including the initially active first card.
+      setAppRoute('dialogue',d.id);
       if(activeDialogue!==d.id){
         activeDialogue=d.id;
         $$('.dialogue-route-card',list).forEach(card=>{
